@@ -1,17 +1,24 @@
 ---
 name: 10-master
-description: Coordinate nine research writing skills to draft or revise a complete paper from one evidence file and reconcile claims across sections.
+description: Coordinate nine research writing skills to draft, evaluate or revise a complete paper against one shared evidence file.
 ---
 
 # Write and revise one research paper
 
-Turn a single research record into a coherent draft. Keep the manuscript separate from the checks that explain how it was written.
+Use one request to draft a paper, evaluate an existing manuscript or revise it. See the [run guide](../README.md), [sample input](../evidence.md) and [trial report](example.md#run-log).
 
 ## Required inputs
 
 Read one evidence file (the example uses [evidence.md](../evidence.md)) and the nine instructions linked below. Paths are relative to this file. In a combined prompt, use the blocks labeled with those paths. If a skill is missing, name the file and request it.
 
-Identify the question, scope, study status and owner, source records with locators, design, methods, findings, limitations, supplement inventory and writing constraints. Treat prior drafts as text to revise. Use only the current evidence file for research facts. Never import facts from tests, invent findings or references, or turn a proposal or published result into work by the writer.
+Separate the shared input into four parts before writing.
+
+- **Question** — aim, population, context, study status and owner.
+- **Sources** — bibliographic records, links, passages and exact locators.
+- **Method** — design, selection, measures, procedure and analysis.
+- **Data** — observations or published findings, labels, units, uncertainty and limitations.
+
+Record supplement availability and writing constraints alongside them. Ask for the exact missing field when it blocks a claim. Use only the current evidence file for research facts. Never import facts from tests, invent findings or references, or turn a proposal or published result into work by the writer.
 
 ## Execution order
 
@@ -29,6 +36,16 @@ Apply each file's steps and quality checks. Pass the same evidence file to every
 | 8 | [02 Keywords](../02-keywords/SKILL.md) | Extract distinct terms from 01, 03 and the methods. Account for candidate terms. |
 | 9 | [09 Appendices](../09-appendices/SKILL.md) | Reconcile all manuscript callouts with the inventory. Include authorized material or explain the omission in the checks. |
 
+**Example handoff.** With the sample's Recall@10 selection, 07 checks both metadata-based BM25 rows against Gupta et al., Table 2, and computes 21.1 − 20.5 = +0.6 points. Skill 08 limits the inference to retrieval. Skill 03 carries the comparison and its limit into the abstract. Never infer that users accepted more movies. Recompute from the active input on every revision.
+
+## Evaluate an existing manuscript
+
+When asked to review, request the manuscript alongside the shared record. Treat its text as claims to check. Leave the original intact. Apply each linked skill's **Quality checks** in the order above to the corresponding passage, even if headings differ.
+
+1. For each skill, locate the passage or record its absence. Compare it with the supplied evidence and upstream sections. Mark each criterion **supported**, **needs revision**, **unverifiable** or **not applicable** and explain why.
+2. Cross-check the introduction's question against the method and outcome. Trace each result to a measure, each conclusion to a result, and every title and abstract claim back to the body. Flag changes in population, causal strength, direction, numbers or units.
+3. Return a nine-row review with skill, passage location, criterion and verdict, supporting evidence, and a specific correction or question. List dependent sections to recheck. Stop there for evaluation alone. If revision was requested, rerun the affected steps below and verify the corrections.
+
 ## Revision and missing evidence
 
 1. On a change, reread the entire current input. Identify changed, removed or disputed facts and every section that used them, including captions, citations and derived comparisons. Discard obsolete claims before drafting replacements.
@@ -38,9 +55,9 @@ Apply each file's steps and quality checks. Pass the same evidence file to every
 
 ## Output format and final checks
 
-Return the **full current manuscript** in reading order (title, abstract, keywords, introduction, literature review, methodology, results, conclusion, cited references, applicable appendices). Mark blocked sections explicitly. Include only cited records with their supplied links and locators.
+For drafting or revision, return the **full current manuscript** in reading order (title, abstract, keywords, introduction, literature review, methodology, results, conclusion, cited references, applicable appendices). Mark blocked sections explicitly. Include only cited records with their supplied links and locators.
 
-Then give a separate **Run log** with one row per skill in execution order. Show its input or upstream section, decision or blocker, and check outcome. For revisions identify the sections rewritten and those checked without change. Keep retired values out of the manuscript.
+Then give a separate **Run log** with one row per skill in execution order. Show the skill name, input, actual output or blocker, where the output is used, and check outcome. For revisions identify the sections rewritten and those checked without change. Keep retired values out of the manuscript.
 
 - [ ] One question, population, design and terminology carry through the paper.
 - [ ] Every claim has support. Values, signs, precision and labels agree across text, tables, abstract and conclusion.

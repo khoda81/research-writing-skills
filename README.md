@@ -23,6 +23,18 @@ sh 10-master/run.sh > prompt.md
 
 For another paper, replace the contents of a copy of `evidence.md` with that study's question, status, methods, sources, results, limitations, supplement inventory and writing rules. Keep unpublished data private.
 
+## Evaluate an existing paper
+
+In the extracted folder, send this request to a file-aware assistant. For your own paper, supply its manuscript and evidence in place of the two example files.
+
+```text
+Apply 10-master/SKILL.md in evaluation mode to the manuscript in
+10-master/example.md before the Run log. Use only evidence.md for facts.
+Apply all nine skills and return the review table. Leave the paper unchanged.
+```
+
+The [trial report](10-master/example.md#run-log) records each skill's input, output and use. The [withdrawal test](10-master/test.md#run-c) shows which claims are removed when evidence is missing.
+
 ## Run one section
 
 Pick a section, open a fresh chat, paste its `SKILL.md` followed by just the **Sample input** from `test.md`, and ask the assistant to apply the skill. Compare the answer with **Recorded output** and **Expected checks**. Wording can vary.

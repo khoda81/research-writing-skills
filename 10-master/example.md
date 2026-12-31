@@ -58,16 +58,20 @@ In Gupta et al.'s ReDial comparison, Recall@10 was 21.1 for BM25 with user selec
 
 # Run log
 
-This is a first draft. All nine steps used the supplied evidence file. The checks cover the secondary comparison only.
+This trial used [one evidence file](../evidence.md) and the nine skills in execution order. Each output below summarizes the corresponding part of the manuscript above.
 
-| Step and skill | Inputs | Decision | Check outcome |
-|---|---|---|---|
-| 1 · 05 Literature review | Question and source passages | Compare ranking inputs with attribute selection. Use Lu and Zhang for context only. | All three citations match references and locators. Lu's ambiguous variant and differing statistics do not enter the calculation. The passages do not support cross-study score comparisons. |
-| 2 · 04 Introduction | Motivation and 05 | Connect the pacing example to the fixed-rank acceptance question, then state both parts of the report question. | The gap is limited to the reviewed evidence. The measured outcome stays Recall@10. |
-| 3 · 06 Methodology | 04, design and measure | Extract both eligible published ReDial scores from Gupta Table 2. Exclude all other rows. | Both cells are present. Selection and subtraction are reproducible. Paired uncertainty is unavailable. |
-| 4 · 07 Results | 04, 06 and Table 2 transcription | Compute BM25 + User Selection minus BM25 in the Recall@10 column. | 21.1 − 20.5 = +0.6 points at one decimal. Results, abstract and conclusion agree. The entries are reported scores with no run aggregation assumed. |
-| 5 · 08 Conclusion | 04, 06 and 07 | Answer the ranking question and reserve the description comparison for future work. | No candidate conclusion was supplied. The ranking data support no causal, significance or acceptance claim. |
-| 6 · 03 Abstract | 04, 06, 07 and 08 | Map the opening question to the introduction, extraction to methodology, values to results and interpretation to the conclusion. | One paragraph under 90 words. Both scores, metric, sign, units and study owner match the body. |
-| 7 · 01 Title | Body and 03 | Name the two conditions, benchmark, metric and secondary design. | No candidate or length limit supplied. The title promises only a ranking comparison. |
-| 8 · 02 Keywords | 01, 03 and 06 | Use conversational movie recommendation for the field, BM25 user selection for the method, Recall@10 for the outcome and personalized item profiling for the question. | Four distinct terms. No candidate list supplied. |
-| 9 · 09 Appendices | Manuscript and scope | Keep the two scores and procedure in the body. | Empty inventory and no callouts. No appendix is needed. |
+| Step and skill | Input | Output | Used in | Check |
+|---|---|---|---|---|
+| 1 · 05 Literature review | Question and three source records | Ranking evidence leaves acceptance at a fixed rank unresolved. | 04, literature review | No comparison across unmatched studies. |
+| 2 · 04 Introduction | Motivation and 05 | How does reported ReDial Recall@10 differ with and without user selection, and what can that establish about profiling? | 06, 07, 08, 03 | Question separates ranking from acceptance. |
+| 3 · 06 Methodology | 04 and Gupta Table 2 | Extract the two metadata-based BM25 rows at the same cutoff and subtract the baseline. | 07, 08, 03 | No new experiment or paired uncertainty estimate. |
+| 4 · 07 Results | 04, 06 and selected cells | Recall@10 with user selection minus ordinary BM25 equals 21.1 − 20.5 = +0.6 points. | 08, 03 | Both values match their row labels. |
+| 5 · 08 Conclusion | 04, 06 and 07 | Higher reported retrieval leaves the effect of profile wording on acceptance open. | 03, 01 | No causal or significance claim. |
+| 6 · 03 Abstract | 04, 06, 07 and 08 | A secondary comparison reports 21.1 versus 20.5, +0.6 points, with the acceptance question open. | 01, 02, front matter | 75 words. Scores and scope match the body. |
+| 7 · 01 Title | Body and 03 | BM25 with and without user selection on ReDial — A secondary comparison of Recall@10 | 02, manuscript heading | Identifies scope and design. |
+| 8 · 02 Keywords | 01, 03 and 06 | Conversational movie recommendation, BM25 user selection, Recall@10, personalized item profiling | Front matter, 09 final review | Four distinct terms. |
+| 9 · 09 Appendices | Full draft and empty inventory | Omit appendices. | Final assembly | No callouts or supporting files. |
+
+## When a finding was withdrawn
+
+After switching to Recall@1, the [third turn](test.md#run-c) withdrew the user-selection score. The methods marked subtraction pending. Results, conclusion and abstract were blocked. The title signaled a partial report. The introduction and review described the intended comparison. Keywords and the appendix decision remained valid. The assistant requested the exact missing Table 2 cell.
