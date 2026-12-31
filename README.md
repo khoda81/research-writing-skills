@@ -1,6 +1,31 @@
 # Research writing skills
 
-Each folder works on its own. Pick a section, open a fresh chat, paste its `SKILL.md` followed by just the **Sample input** from `test.md`, and ask the assistant to apply the skill. Compare the answer with **Recorded output** and **Expected checks**. Wording can vary. For your own topic, replace the sample with the required inputs and any venue rules.
+## Run the complete example
+
+The [master skill](10-master/SKILL.md) coordinates the nine section skills below. The only research input is [evidence.md](evidence.md). The example compares two published retrieval scores and asks what they tell us about personalized movie descriptions.
+
+1. Extract the ZIP. Open the `research-writing-skills` folder containing this README in an AI assistant that can read local files.
+2. Start a fresh conversation and send the following prompt.
+
+   ```text
+   Apply 10-master/SKILL.md. Read the nine SKILL.md files it links to.
+   Use evidence.md as the only research input. Ignore tests and recorded
+   examples. Return the full manuscript and the nine-step run log.
+   ```
+
+3. Check the first response against [Run A](10-master/test.md#run-a) and the [recorded manuscript and run log](10-master/example.md). Follow [Run B](10-master/test.md#run-b) in the same conversation to change the result, then [Run C](10-master/test.md#run-c) to withdraw evidence.
+
+**For a chat without folder access**, open a terminal in the extracted folder on Linux, macOS or Git Bash. Run the following command and paste the entire contents of `prompt.md` into a fresh chat. The script assembles the instructions and evidence locally. The chat assistant performs the writing.
+
+```sh
+sh 10-master/run.sh > prompt.md
+```
+
+For another paper, replace the contents of a copy of `evidence.md` with that study's question, status, methods, sources, results, limitations, supplement inventory and writing rules. Keep unpublished data private.
+
+## Run one section
+
+Pick a section, open a fresh chat, paste its `SKILL.md` followed by just the **Sample input** from `test.md`, and ask the assistant to apply the skill. Compare the answer with **Recorded output** and **Expected checks**. Wording can vary.
 
 | Section | What to watch for | Example |
 |---|---|---|
